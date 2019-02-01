@@ -1,11 +1,12 @@
+#Tutorial
 Welcome to my tutorial for compiling KivEnt for Python 3.6 on Windows!
 First, let me say that not everything in this tutorial may be accurate, and if you run across any errors please feel free to notify me. That being said, let's get started.
 
-0. Python
+##0. Python
 
    It goes without saying that you will need Python. These particular instructions are geared toward Python 3.6 however, so make sure you have that.
 
-1. MinGW
+##1. MinGW
 
    If you haven't already, install MinGW-w64 from here:
 
@@ -13,7 +14,7 @@ First, let me say that not everything in this tutorial may be accurate, and if y
 
    Set it up for your version of Windows (32/64 bit gcc) and make sure its `bin` folder is in your PATH.
 
-2. GLEW
+##2. GLEW
 
    You'll need to download GLEW from here:
    
@@ -21,7 +22,7 @@ First, let me say that not everything in this tutorial may be accurate, and if y
 
    Copy the `include/GL` folder into the `include` folder for your Python installation. Copy the contents of the `lib/Release/YOUR-VERSION-OF-WINDOWS` (of course, replacing YOUR-VERSION-OF-WINDOWS with your version of Windows) to the `libs` folder for your Python installation.
 
-3. Visual Studio 2017
+##3. Visual Studio 2017
 
    If you don't have VS2017 and don't plan to use it, you can always just install the BuildTools from here:
 
@@ -31,19 +32,19 @@ First, let me say that not everything in this tutorial may be accurate, and if y
 
    `C:\Program Files (x86)\Microsoft Visual Studio\2017\BuildTools\VC\Tools\MSVC\14.11.25503\bin\Hostx64\x64\vcruntime140.dll`
 
-4. GIT
+##4. GIT
 
    Make sure you have GIT, and that it is in your PATH. It can be downloaded here:
 
    [https://git-scm.com/download/win](URL)
 
-5. Kivy
+##5. Kivy
 
    Make sure you have Kivy installed. instructions are here:
 
    [https://kivy.org/docs/installation/installation-windows.html](URL)
 
-6. Set distutils.cfg
+##6. Set distutils.cfg
 
    In the `Lib\distutils` sub-directory of your Python installation, create a file called `distutils.cfg` and paste the following into it:
 
@@ -52,7 +53,7 @@ First, let me say that not everything in this tutorial may be accurate, and if y
    compiler = mingw32
    ```
 
-7. Patch cygwincompiler.py
+##7. Patch cygwincompiler.py
 
    In the `Lib\distutils` sub-directory of your Python installation, there is a file called `cygwincompiler.py`. Replace this:
 
@@ -115,7 +116,7 @@ First, let me say that not everything in this tutorial may be accurate, and if y
                raise ValueError("Unknown MS Compiler version %s " % msc_ver)
    ```
 
-8. Download
+##8. Download
 
    You will need to download the KivEnt packages with GIT. There is a shell script in this repository that should be able to do this step and the next one for you, but you can do it manually. Open a command prompt and type the following:
 
@@ -126,7 +127,7 @@ First, let me say that not everything in this tutorial may be accurate, and if y
    ```
    
 
-9. Compile
+##9. Compile
 
    We are finally ready to compile! In a command prompt, type the following:
    ```bash
@@ -142,5 +143,5 @@ First, let me say that not everything in this tutorial may be accurate, and if y
    python -m pip install ./projectiles
    python -m pip install ./maps
    ```
-10. You are done!
+##10. You are done!
    At this point, you should have a working installation of KivEnt/Cymunk! If you want to build wheels for them, just replace the final `install` keyword with `wheel`. You may have to do `python -m pip install --upgrade wheel` first.
